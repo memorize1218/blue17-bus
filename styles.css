@@ -1,0 +1,370 @@
+:root {
+  --bg-page: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --route-blue: #0057b8;
+  --route-blue-dark: #00418a;
+
+  /* 狀態色（均符合戶外高對比 WCAG AAA / AA+） */
+  --plenty-bg: #ecfdf5;
+  --plenty-border: #047857;
+  --plenty-text: #065f46;
+
+  --soon-bg: #fff7ed;
+  --soon-border: #c2410c;
+  --soon-text: #9a3412;
+
+  --arriving-bg: #fef2f2;
+  --arriving-border: #b91c1c;
+  --arriving-text: #991b1b;
+
+  --inactive-bg: #f1f5f9;
+  --inactive-border: #475569;
+  --inactive-text: #1e293b;
+
+  --loading-bg: #f0f9ff;
+  --loading-border: #0369a1;
+  --loading-text: #0c4a6e;
+
+  --error-bg: #fffbeb;
+  --error-border: #b45309;
+  --error-text: #78350f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family:
+    "Noto Sans TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    "Heiti TC",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.app {
+  width: 100%;
+  max-width: 540px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    18px
+    max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 頂部路線與站名 */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.route-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.route-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--route-blue);
+  color: #ffffff;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  padding: 8px 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 #003a7a;
+}
+
+.direction-text {
+  font-size: clamp(1.5rem, 6vw, 1.95rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.stop-name {
+  margin: 2px 0 0;
+  font-size: clamp(2.4rem, 10vw, 3.25rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+/* 中央到站時間主卡 */
+.status-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 28px 18px;
+  border-radius: 28px;
+  border: 5px solid var(--loading-border);
+  background-color: var(--loading-bg);
+  color: var(--loading-text);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.status-card.state-plenty {
+  background-color: var(--plenty-bg);
+  border-color: var(--plenty-border);
+  color: var(--plenty-text);
+}
+
+.status-card.state-soon {
+  background-color: var(--soon-bg);
+  border-color: var(--soon-border);
+  color: var(--soon-text);
+}
+
+.status-card.state-arriving {
+  background-color: var(--arriving-bg);
+  border-color: var(--arriving-border);
+  color: var(--arriving-text);
+}
+
+.status-card.state-inactive {
+  background-color: var(--inactive-bg);
+  border-color: var(--inactive-border);
+  color: var(--inactive-text);
+}
+
+.status-card.state-loading {
+  background-color: var(--loading-bg);
+  border-color: var(--loading-border);
+  color: var(--loading-text);
+}
+
+.status-card.state-error {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+/* 狀態標籤（例如：即將進站、末班車、時間充裕） */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 20px;
+  border-radius: 999px;
+  color: #ffffff;
+  background-color: currentColor;
+}
+
+.status-card.state-plenty .status-pill {
+  background-color: var(--plenty-border);
+  color: #ffffff;
+}
+
+.status-card.state-soon .status-pill {
+  background-color: var(--soon-border);
+  color: #ffffff;
+}
+
+.status-card.state-arriving .status-pill {
+  background-color: var(--arriving-border);
+  color: #ffffff;
+  animation: gentle-pulse 1.6s ease-in-out infinite;
+}
+
+.status-card.state-inactive .status-pill {
+  background-color: var(--inactive-border);
+  color: #ffffff;
+}
+
+.status-card.state-error .status-pill {
+  background-color: var(--error-border);
+  color: #ffffff;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.38);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 10px rgba(185, 28, 28, 0);
+  }
+}
+
+/* 超大到站數字與文字 */
+.eta-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eta-number {
+  font-size: clamp(5rem, 26vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.eta-unit {
+  font-size: clamp(2.1rem, 8.5vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.eta-text {
+  font-size: clamp(2.6rem, 11.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.arrival-clock {
+  margin: 0;
+  font-size: clamp(1.45rem, 5.8vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 更新時間列 */
+.meta-bar {
+  text-align: center;
+  padding: 2px 4px;
+}
+
+.update-time {
+  display: inline-block;
+  font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 超大重新整理按鈕 */
+.actions {
+  width: 100%;
+}
+
+.refresh-btn {
+  width: 100%;
+  min-height: 82px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 22px;
+  background-color: var(--route-blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: clamp(1.7rem, 6.8vw, 2.1rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--route-blue-dark);
+  transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.1s ease;
+  user-select: none;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: #004da3;
+}
+
+.refresh-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--route-blue-dark);
+}
+
+.refresh-btn:focus-visible {
+  outline: 4px solid #0f172a;
+  outline-offset: 4px;
+}
+
+.refresh-btn:disabled {
+  background-color: #64748b;
+  box-shadow: 0 4px 0 #475569;
+  cursor: not-allowed;
+}
+
+.refresh-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+}
+
+.refresh-btn.is-loading .refresh-icon {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 尊重系統減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .status-card.state-arriving .status-pill,
+  .refresh-btn.is-loading .refresh-icon {
+    animation: none;
+  }
+}
+
+/* 極小高度手機（例如橫向或調超高字體）確保內容不被裁切 */
+@media (max-height: 620px) {
+  .app {
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+
+  .status-card {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+
+  .refresh-btn {
+    min-height: 68px;
+  }
+}

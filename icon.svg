@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="藍17公車">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0066D6"/>
+      <stop offset="100%" stop-color="#004494"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- 上方白色公車外框圖示 -->
+  <g fill="#FFFFFF" opacity="0.95">
+    <rect x="166" y="72" width="180" height="118" rx="26"/>
+    <rect x="188" y="96" width="136" height="52" rx="10" fill="#0057B8"/>
+    <circle cx="204" cy="168" r="10" fill="#0057B8"/>
+    <circle cx="308" cy="168" r="10" fill="#0057B8"/>
+    <rect x="186" y="190" width="24" height="16" rx="6"/>
+    <rect x="302" y="190" width="24" height="16" rx="6"/>
+  </g>
+  <!-- 超大清晰「藍17」字樣 -->
+  <text x="256" y="346" text-anchor="middle" fill="#FFFFFF"
+        font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif"
+        font-size="146" font-weight="900" letter-spacing="2">藍17</text>
+  <!-- 底部副標 -->
+  <text x="256" y="424" text-anchor="middle" fill="#DBEAFE"
+        font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif"
+        font-size="52" font-weight="800" letter-spacing="4">金城路口</text>
+</svg>

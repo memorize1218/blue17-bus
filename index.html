@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0057B8">
+  <meta name="description" content="新北市藍17公車（往五福新村）金城路口站即時到站時間">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="藍17公車">
+  <title>藍17 金城路口｜公車到站時間</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app" aria-live="polite">
+    <!-- 頂部：路線、方向與站名 -->
+    <header class="header">
+      <div class="route-row">
+        <span class="route-badge" aria-label="公車路線藍17">藍17</span>
+        <span class="direction-text">往 五福新村</span>
+      </div>
+      <h1 class="stop-name">金城路口</h1>
+    </header>
+
+    <!-- 中央：超大字體到站時間主卡 -->
+    <section id="status-card" class="status-card state-loading" aria-atomic="true">
+      <div id="status-pill" class="status-pill" hidden></div>
+
+      <div id="eta-display" class="eta-display">
+        <span class="eta-text">查詢中…</span>
+      </div>
+
+      <p id="arrival-clock" class="arrival-clock">正在取得即時到站資料</p>
+    </section>
+
+    <!-- 更新時間資訊 -->
+    <div class="meta-bar">
+      <span id="update-time" class="update-time">尚未更新</span>
+    </div>
+
+    <!-- 底部：超大重新整理按鈕 -->
+    <footer class="actions">
+      <button id="refresh-btn" class="refresh-btn" type="button">
+        <svg class="refresh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M17.65 6.35A7.96 7.96 0 0 0 12 4C7.58 4 4.01 7.58 4.01 12S7.58 20 12 20c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/>
+        </svg>
+        <span id="refresh-label">重新整理</span>
+      </button>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
